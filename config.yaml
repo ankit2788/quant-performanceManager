@@ -1,0 +1,201 @@
+calendar:
+  trading_days: 252
+  months_per_year: 12
+  weeks_per_year: 52
+  quarters_per_year: 4
+
+
+metrics:
+
+  default_display:
+    as_percentage: true
+    decimal_places: 2
+
+  keys:
+    sharpe: 
+      name: "Sharpe Ratio"
+      as_percentage: false
+    vol: 
+      name: "Volatility"
+    downside_vol: 
+      name: "Downside Vol"
+    beta: 
+      name: "Beta"
+      as_percentage: false
+    alpha: 
+      name: "Alpha"
+      as_percentage: false
+    information_ratio: 
+      name: "Information Ratio"
+      as_percentage: false
+    tracking_error: 
+      name: "Tracking Error"
+      as_percentage: false
+    calmar: 
+      name: "Calmar Ratio"
+      as_percentage: false
+    max_drawdown: 
+      name: "Max Drawdown"
+    max_drawdown_period: 
+      name: "Max Drawdown Period"
+      as_percentage: false
+    cagr: 
+      name: "CAGR"
+    skew: 
+      name: "Skew"
+      as_percentage: false      
+    kurtosis: 
+      name: "Kurtosis"
+      as_percentage: false
+    sortino: 
+      name: "Sortino Ratio"
+      as_percentage: false
+    total_return: 
+      name: "Total Returns"
+    ann_return: 
+      name: "Annual Returns"      
+    geo_mean: 
+      name: "Geometric Mean Returns"
+    hist_var: 
+      name: "Historical VaR ({confidence}%)"
+    hist_cvar: 
+      name: "Historical CVaR ({confidence}%)"
+    param_var: 
+      name: "Parametric VaR ({confidence}%)"
+    param_cvar: 
+      name: "Parametric CVaR ({confidence}%)"
+    mc_var: 
+      name: "Monte Carlo VaR ({confidence}%)"
+    mc_cvar: 
+      name: "Monte Carlo CVaR ({confidence}%)"
+    invested_100: 
+      name: "Investment of 100"
+      as_percentage: false
+
+
+  default_summary_metrics:
+    # - total_return
+    - cagr
+    - invested_100
+    - vol
+    - sharpe
+    # - sortino
+    - max_drawdown
+    # - max_drawdown_period
+    - calmar
+    - hist_var
+    # - hist_cvar
+    # - skew
+    # - kurtosis
+
+  default_periodic_summary_metrics:
+    - total_return
+    - vol
+    - max_drawdown
+
+  default_risk_metrics:
+    - vol
+    - downside_vol
+    - param_var
+    - hist_var
+    - hist_cvar
+    - max_drawdown
+    # - max_drawdown_period
+    - skew
+    
+
+
+  
+cross_analytics:
+
+  keys:
+    correlation: 
+      name: "Correlation Matrix"
+    partial_correlation: 
+      name: "Partial Correlation"
+    covariance: 
+      name: "Covariance Matrix"
+
+  default_analytics:
+    - correlation
+
+
+
+plots:
+
+  setup:
+    seaborn_style: "white"
+    matplotlib_style: "seaborn-dark-palette"
+    plotly_offline: True
+    notebook_mode: True
+    template: "plotly_white"
+
+  drawdown:
+    show_drawdown: True
+    drawdown_periods: 5
+
+
+  dimensions:
+    default_dim:
+      width: 1000
+      height: 500
+    timeseries:
+      width: 1200
+      height: 500
+    heatmap:
+      width: 1000
+      height: 500
+
+  showgrid:
+    xaxis: False
+    yaxis: False
+
+  legend:
+    showLegend: True
+    orientation: "h"
+    x: 0.0 
+    y: 1.1
+
+  rangeslider:
+    visible: true
+    thickness: 0.05
+
+  rangeselector:
+    visible: true
+    buttons:
+      - { count: 1, label: "1M", step: "month", stepmode: "backward" }
+      - { count: 6, label: "6M", step: "month", stepmode: "backward" }
+      - { count: 1, label: "YTD", step: "year", stepmode: "todate" }
+      - { count: 1, label: "1Y", step: "year", stepmode: "backward" }
+      - { step: "all" }
+
+  colors:
+    line_palette:
+      - "#1f77b4"   # blue
+      - "#d62728"   # red
+      - "#2ca02c"   # green
+      - "#9467bd"   # purple
+      - "#ff7f0e"   # orange
+      - "#17becf"   # cyan
+
+    benchmark_color: "#000000"
+
+    drawdown:
+      fillcolor: "rgba(180,30,30,0.3)"
+      opacity: 0.5
+
+  # -------------------------------
+  # HEATMAP
+  # -------------------------------
+  heatmap:
+    colorscale: "RdYlGn"
+    reverse_scale: false
+    showscale: true
+
+  lines:
+    hline:
+      color: "red"
+      dash: "dash"
+    vline:
+      color: "black"
+      dash: "dot"
